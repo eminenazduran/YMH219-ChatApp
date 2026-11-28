@@ -141,5 +141,5 @@ dotnet run --project src/YMH219.ChatApp/YMH219.ChatApp.csproj
 ## Öğrenci Bilgileri
 
 - **Ad Soyad:** Emine Naz Duran
-- **Öğrenci Numarası:** `[Öğrenci Numaranızı Buraya Ekleyin]`
+- **Öğrenci Numarası:** 235541093
 - **Ders:** Nesne Tabanlı Programlama (YMH 219)

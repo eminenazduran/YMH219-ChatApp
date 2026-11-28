@@ -1,10 +1,10 @@
 # YMH219-ChatApp — İstemci-Sunucu Masaüstü Sohbet Uygulaması
 
-**Nesne Tabanlı Programlama (YMH 219)** dersi 5. Uygulama Ödevi kapsamında C#, .NET ve Windows Forms kullanılarak geliştirilmiş; **TCP/IP (`TcpListener` / `TcpClient`)**, asenkron ağ programlama (`async`/`await`), çoklu sohbet odası, özel mesajlaşma (DM) ve sohbet geçmişi dışa aktarım özelliklerine sahip modern koyu temalı masaüstü sohbet uygulamasıdır.
+**Nesne Tabanlı Programlama (YMH 219)** dersi Uygulama Ödevi kapsamında C#, .NET ve Windows Forms kullanılarak geliştirilmiş; **TCP/IP (`TcpListener` / `TcpClient`)**, asenkron ağ programlama (`async`/`await`), çoklu sohbet odası, özel mesajlaşma (DM) ve sohbet geçmişi dışa aktarım özelliklerine sahip modern koyu temalı masaüstü sohbet uygulamasıdır.
 
 ---
 
-## Canlı Ekran Kaydı (Demo)
+## Ekran Kaydı
 
 ![YMH219 ChatApp Canlı Demo](docs/screenshots/demo.gif)
 

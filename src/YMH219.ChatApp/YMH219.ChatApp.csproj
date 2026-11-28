@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <AssemblyName>YMH219.ChatApp</AssemblyName>
+    <RootNamespace>YMH219.ChatApp</RootNamespace>
+    <Authors>Emine Naz Duran</Authors>
+    <Product>YMH219 İstemci-Sunucu Chat Uygulaması</Product>
+    <Description>Nesne Tabanlı Programlama (YMH 219) dersi kapsamında geliştirilen TCP/IP tabanlı istemci-sunucu masaüstü sohbet uygulaması.</Description>
+  </PropertyGroup>
+
+</Project>

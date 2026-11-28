@@ -71,7 +71,9 @@ public sealed class ModernButton : Button
     {
         var g = pevent.Graphics;
         g.SmoothingMode = SmoothingMode.AntiAlias;
-        g.Clear(Parent?.BackColor ?? AppTheme.Background);
+        Color parentBg = Parent is RoundedPanel rp ? rp.FillColor : (Parent?.BackColor ?? AppTheme.Background);
+        if (parentBg == Color.Transparent) parentBg = AppTheme.Surface;
+        g.Clear(parentBg);
 
         var rect = new Rectangle(1, 1, Width - 2, Height - 2);
         using var path = AppTheme.CreateRoundedPath(rect, CornerRadius);

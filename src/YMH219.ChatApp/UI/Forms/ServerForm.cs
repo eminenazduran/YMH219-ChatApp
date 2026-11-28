@@ -292,10 +292,25 @@ public sealed class ServerForm : Form
         var logButtonsPanel = new FlowLayoutPanel
         {
             Dock = DockStyle.Right,
-            AutoSize = true,
-            FlowDirection = FlowDirection.LeftToRight,
+            Width = 258,
+            WrapContents = false,
+            FlowDirection = FlowDirection.RightToLeft,
             BackColor = AppTheme.Surface,
             Padding = new Padding(0, 2, 0, 0)
+        };
+
+        _btnClearLogs = new ModernButton
+        {
+            Text = "Temizle",
+            Size = new Size(84, 28),
+            IsOutline = true,
+            BorderColor = AppTheme.Border,
+            Margin = new Padding(8, 0, 0, 0)
+        };
+        _btnClearLogs.Click += (_, _) =>
+        {
+            _logHistory.Clear();
+            _rtbLogs.Clear();
         };
 
         _btnExportLogs = new ModernButton
@@ -304,24 +319,11 @@ public sealed class ServerForm : Form
             Size = new Size(156, 28),
             IsOutline = true,
             BorderColor = AppTheme.Border,
-            Margin = new Padding(0, 0, 8, 0)
+            Margin = new Padding(0)
         };
         _btnExportLogs.Click += async (_, _) => await ExportLogsAsync();
 
-        _btnClearLogs = new ModernButton
-        {
-            Text = "Temizle",
-            Size = new Size(86, 28),
-            IsOutline = true,
-            BorderColor = AppTheme.Border
-        };
-        _btnClearLogs.Click += (_, _) =>
-        {
-            _logHistory.Clear();
-            _rtbLogs.Clear();
-        };
-
-        logButtonsPanel.Controls.AddRange([_btnExportLogs, _btnClearLogs]);
+        logButtonsPanel.Controls.AddRange([_btnClearLogs, _btnExportLogs]);
         logsHeader.Controls.AddRange([lblLogsTitle, logButtonsPanel]);
 
         _rtbLogs = new RichTextBox

@@ -387,9 +387,10 @@ public sealed class ClientForm : Form
             Text = "Herkese Açık Oda Mesajı",
             Font = AppTheme.SmallBoldFont,
             ForeColor = AppTheme.TextSecondary,
+            Dock = DockStyle.Right,
             AutoSize = true,
-            Anchor = AnchorStyles.Top | AnchorStyles.Right,
-            Location = new Point(540, 16),
+            TextAlign = ContentAlignment.MiddleRight,
+            Padding = new Padding(0, 14, 16, 0),
             Cursor = Cursors.Hand
         };
         _lblTargetBadge.Click += (_, _) => SetPrivateTarget(null);
@@ -415,11 +416,22 @@ public sealed class ClientForm : Form
             Dock = DockStyle.Left,
             Width = 152,
             DropDownStyle = ComboBoxStyle.DropDownList,
+            DrawMode = DrawMode.OwnerDrawFixed,
+            ItemHeight = 24,
             BackColor = AppTheme.InputBackground,
             ForeColor = AppTheme.TextPrimary,
             FlatStyle = FlatStyle.Flat,
             Font = AppTheme.SmallBoldFont,
             Enabled = false
+        };
+        _cmbRecipient.DrawItem += (_, e) =>
+        {
+            if (e.Index < 0) return;
+            bool selected = (e.State & DrawItemState.Selected) == DrawItemState.Selected;
+            using var bg = new SolidBrush(selected ? AppTheme.AccentPrimary : AppTheme.InputBackground);
+            e.Graphics.FillRectangle(bg, e.Bounds);
+            string text = _cmbRecipient.Items[e.Index]?.ToString() ?? string.Empty;
+            TextRenderer.DrawText(e.Graphics, text, AppTheme.SmallBoldFont, e.Bounds, AppTheme.TextPrimary, TextFormatFlags.Left | TextFormatFlags.VerticalCenter);
         };
         _cmbRecipient.Items.Add(PublicTargetLabel);
         _cmbRecipient.SelectedIndex = 0;

@@ -15,9 +15,9 @@ public sealed class LauncherForm : Form
     public LauncherForm()
     {
         Text = "YMH219 ChatApp — Başlatıcı";
-        ClientSize = new Size(700, 450);
-        MinimumSize = new Size(700, 450);
-        MaximumSize = new Size(700, 450);
+        ClientSize = new Size(700, 476);
+        MinimumSize = new Size(700, 476);
+        MaximumSize = new Size(700, 476);
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;

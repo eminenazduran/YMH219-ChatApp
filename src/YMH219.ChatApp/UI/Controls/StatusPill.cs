@@ -40,7 +40,9 @@ public sealed class StatusPill : Control
     {
         var g = e.Graphics;
         g.SmoothingMode = SmoothingMode.AntiAlias;
-        g.Clear(Parent?.BackColor ?? AppTheme.Surface);
+        Color parentBg = Parent is RoundedPanel rp ? rp.FillColor : (Parent?.BackColor ?? AppTheme.Surface);
+        if (parentBg == Color.Transparent) parentBg = AppTheme.Surface;
+        g.Clear(parentBg);
 
         var rect = new Rectangle(1, 1, Width - 2, Height - 2);
         using var path = AppTheme.CreateRoundedPath(rect, Height / 2);
